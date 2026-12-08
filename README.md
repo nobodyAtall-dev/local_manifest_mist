@@ -7,13 +7,19 @@ with their required permission and sysconfig files.
 
 ## Prepare Linux
 
-Use a 64-bit Ubuntu or Debian build host with at least 300 GB free and at least 16 GB RAM.
-Configure swap if memory is limited. Follow the [LineageOS build prerequisites][prereqs] for the
-complete host package list. Install Git LFS and initialize it for your user.
+Use a 64-bit Ubuntu or Debian build host. Allow at least 300 GB free and 16 GB RAM plus swap.
+The [LineageOS build prerequisites][prereqs] recommend 400 GB free and 64 GB RAM for recent
+branches. Install the build tools and initialize Git LFS for your user. The following package
+names are for Ubuntu 24.04. Check the prerequisites for your distribution if a name differs.
 
 ```sh
 sudo apt update
-sudo apt install git git-lfs curl
+sudo apt install bc bison build-essential ccache curl erofs-utils flex \
+  g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick kmod \
+  protobuf-compiler python3-protobuf lib32readline-dev lib32z1-dev \
+  libdw-dev libelf-dev libgnutls28-dev lz4 libsdl1.2-dev libssl-dev \
+  libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools \
+  xsltproc xxd zip zlib1g-dev
 git lfs install
 mkdir -p ~/bin
 curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo
