@@ -33,7 +33,7 @@ export PATH="$HOME/bin:$PATH"
 mkdir -p ~/android/lineage
 cd ~/android/lineage
 repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
-git clone -b main https://github.com/nobodyAtall-dev/local_manifest_mist.git .repo/local_manifests
+git clone https://github.com/nobodyAtall-dev/local_manifest_mist.git .repo/local_manifests
 repo sync -c --no-clone-bundle --no-tags -j"$(nproc)"
 bash device/xiaomi/mist/rebuild/apply.sh "$PWD"
 ```
