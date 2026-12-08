@@ -1,4 +1,5 @@
-# Build LineageOS 23.2 for Redmi Note 17 5G (Mist)
+<h2 align="center">Build LineageOS 23.2</h2>
+<p align="center">Redmi Note 17 5G · Mist</p>
 
 This manifest fetches the Mist device, vendor and prebuilt kernel trees, the Xiaomi hardware HALs,
 the matching Qualcomm audio headers and MindTheGapps for Android 16. Vanilla is the default.
