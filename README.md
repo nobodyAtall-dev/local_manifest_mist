@@ -1,19 +1,13 @@
 <h2 align="center">Build LineageOS 23.2</h2>
 <p align="center">Redmi Note 17 5G · Mist</p>
 
-This manifest fetches the Mist device, vendor and prebuilt kernel trees, the Xiaomi hardware HALs,
-the matching Qualcomm audio headers and MindTheGapps for Android 16. Vanilla is the default.
-The Core GApps build includes Google Services Framework, Google Play services and the Play Store,
-with their required permission and sysconfig files.
+This local manifest adds the Mist device, vendor, and prebuilt kernel trees to the public LineageOS `lineage-23.2` source. It also fetches the Xiaomi hardware HALs, pinned Qualcomm audio headers, and MindTheGapps. Vanilla is the default build.
 
-## Prepare Linux
+## 1. Prepare the build host
 
-Use a 64-bit Ubuntu or Debian build host. Allow at least 300 GB free and 16 GB RAM plus swap.
-The [LineageOS build prerequisites][prereqs] recommend 400 GB free and 64 GB RAM for recent
-branches. Install the build tools and initialize Git LFS for your user. The following package
-names are for Ubuntu 24.04. Check the prerequisites for your distribution if a name differs.
+Use 64-bit Linux with at least 400 GB of free disk space. LineageOS recommends 64 GB of RAM for recent branches. If you have less RAM, use swap and lower the build job count. The package names below are for Ubuntu 24.04. See the [LineageOS build prerequisites][prereqs] for details.
 
-```sh
+```bash
 sudo apt update
 sudo apt install bc bison build-essential ccache curl erofs-utils flex \
   g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick kmod \
@@ -21,64 +15,89 @@ sudo apt install bc bison build-essential ccache curl erofs-utils flex \
   libdw-dev libelf-dev libgnutls28-dev lz4 libsdl1.2-dev libssl-dev \
   libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools \
   xsltproc xxd zip zlib1g-dev
+
 git lfs install
 mkdir -p ~/bin
 curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo
-chmod a+x ~/bin/repo
+chmod +x ~/bin/repo
 export PATH="$HOME/bin:$PATH"
 ```
 
-## Sync a fresh workspace
+## 2. Download LineageOS and the Mist trees
 
-```sh
+Run these commands in a fresh workspace. If a workspace already has local manifests, merge the Mist entries into it before syncing.
+
+```bash
 mkdir -p ~/android/lineage
 cd ~/android/lineage
+
 repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
-git clone https://github.com/nobodyAtall-dev/local_manifest_mist.git .repo/local_manifests
-repo sync -c --no-clone-bundle --no-tags -j"$(nproc)"
+git clone --branch lineage-23.2 --single-branch \
+  https://github.com/nobodyAtall-dev/local_manifest_mist.git .repo/local_manifests
+repo sync -c --no-clone-bundle --no-tags -j6
+
 bash device/xiaomi/mist/rebuild/apply.sh "$PWD"
 ```
 
-The last command applies two Mist audio UAPI patches. Run it after a fresh sync or after restoring
-those projects to upstream. If Git LFS leaves pointer files in `vendor/gapps`, run
-`git -C vendor/gapps lfs pull` before building Core GApps.
+The last command applies the two Mist audio UAPI patches. Run it after a fresh sync or after restoring those projects to upstream.
 
-## Build either variant
+To update an existing workspace created with this guide, run these commands from `~/android/lineage`:
 
-From `~/android/lineage`, set the variant in the environment before selecting the product.
-Keep that value exported through the build.
-
-```sh
-export WITH_GAPPS=false
-source build/envsetup.sh
-breakfast mist
-get_build_var LINEAGE_BUILDTYPE
-mka bacon
+```bash
+git -C .repo/local_manifests pull --ff-only origin lineage-23.2
+repo sync -c --no-clone-bundle --no-tags -j6
+bash device/xiaomi/mist/rebuild/apply.sh "$PWD"
 ```
 
-This selects the **VANILLA** build. To switch an existing output directory to **GAPPS**:
+This manifest follows the current source branches. Build dates and checksums can differ from the published ZIPs.
 
-```sh
-export WITH_GAPPS=true
+## 3. Build the ROM
+
+Run each block in a fresh Bash shell. The variants write to separate output directories so both ZIPs can be retained.
+
+### Vanilla
+
+```bash
+cd ~/android/lineage
+export WITH_GAPPS=false OUT_DIR=out-vanilla
 source build/envsetup.sh
-breakfast mist
-get_build_var LINEAGE_BUILDTYPE
-m installclean
-mka bacon
+lunch lineage_mist-bp4a-userdebug
+m -j6 bacon
 ```
 
-Run `m installclean` before switching back to Vanilla in the same output directory. ROM ZIPs and
-recovery images are under `out/target/product/mist/`.
+### GApps
 
-## Install on Mist
+This variant includes the Play Store, Google Play services, and Google Services Framework.
 
-Use the matching Lineage Recovery and sideload the ROM ZIP for the variant you want. The Mist
-images use EROFS. This build's supported Google apps installation is the integrated `-GAPPS-`
-ROM ZIP. External GApps sideload packages that write to the Android partitions cannot install
-onto these read-only images.
+```bash
+cd ~/android/lineage
+git -C vendor/gapps lfs pull
+export WITH_GAPPS=true OUT_DIR=out-gapps
+source build/envsetup.sh
+lunch lineage_mist-bp4a-userdebug
+m -j6 bacon
+```
 
-Back up your data before switching variants. In Lineage Recovery, use **Factory reset** →
-**Format data / factory reset** when switching between Vanilla and Core GApps. This erases apps
-and internal storage. Sideload the chosen variant and boot it after installation succeeds.
+Find the ROM ZIP, its SHA-256 file, and the images under `out-vanilla/target/product/mist/` or `out-gapps/target/product/mist/`. If you use the same output directory for both variants, copy the first ZIP and its checksum outside that directory before switching, then run `m installclean` before building the other variant.
+
+## 4. Install on Mist
+
+Follow the [HyperOS 3 installation guide][install]. For your own build, use the `recovery.img` and `vendor_boot.img` from the same output as your ZIP. For the published builds, download the shared images from the [GitHub release page][releases]. Choose the integrated GApps ZIP if you want Google Play.
+
+## Source repositories
+
+| Component | Checkout path |
+| --- | --- |
+| [Mist device tree][device] | `device/xiaomi/mist` |
+| [Mist vendor tree][vendor] | `vendor/xiaomi/mist` |
+| [Mist prebuilt kernel][prebuilt] | `kernel/xiaomi/mist-prebuilt` |
+
+The [Mist kernel source][kernel] is available separately. The ROM build uses the prebuilt kernel from the manifest.
 
 [prereqs]: https://wiki.lineageos.org/devices/bluejay/build/
+[install]: https://github.com/nobodyAtall-dev/LineageOS_Releases/blob/main/Instructions/lineage-23.2%20Installation.md
+[releases]: https://github.com/nobodyAtall-dev/LineageOS_Releases/releases
+[device]: https://github.com/nobodyAtall-dev/android_device_xiaomi_mist/tree/lineage-23.2
+[vendor]: https://github.com/nobodyAtall-dev/android_vendor_xiaomi_mist/tree/lineage-23.2
+[prebuilt]: https://github.com/nobodyAtall-dev/android_kernel_xiaomi_mist-prebuilt/tree/lineage-23.2
+[kernel]: https://github.com/nobodyAtall-dev/android_kernel_xiaomi_mist/tree/lineage-23.2
