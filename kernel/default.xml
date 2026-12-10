@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest>
+  <remote name="github" fetch="https://github.com/" />
+  <default remote="github" revision="refs/heads/lineage-23.2" sync-c="true" />
+  <project path="msm-kernel" name="nobodyAtall-dev/android_kernel_xiaomi_mist" revision="c34cf4cbd14a53cce088df70c51187d77edf6ccd" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="common" name="nobodyAtall-dev/android_kernel_common" revision="e0f7650ec18a5addaffc669a04ce91222234756a" upstream="refs/heads/lineage-23.2" clone-depth="1" groups="notdefault,kleaf-reference" />
+  <project path="build/kernel" name="nobodyAtall-dev/kernel_build" revision="a6301f847f2cb9ae4c7f32b4fc5bb4d8f6ca6405" upstream="refs/heads/lineage-23.2" clone-depth="1" groups="notdefault,kleaf-reference" />
+  <project path="qcom/opensource/devicetree" name="nobodyAtall-dev/kernel_devicetree" revision="9dd55b2f5914c6e9937ddcd7785247b88692c2df" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/opensource/display-drivers" name="nobodyAtall-dev/vendor_opensource_display-drivers" revision="fe1dd5e457a2d062771593e31b18d988ca715998" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/opensource/audio-kernel" name="nobodyAtall-dev/vendor_qcom_opensource_audio-kernel" revision="b98f960f0be9e15e083018f2f0be85821c368363" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/opensource/camera-kernel" name="nobodyAtall-dev/vendor_qcom_opensource_camera-kernel" revision="8538e6544ee0c153636fd30847d1e513264a8a99" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/opensource/data-kernel" name="nobodyAtall-dev/vendor_qcom_opensource_data-kernel" revision="30fab5124dfd7169ebf42c8f02339861ea74dc02" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/opensource/wlan" name="nobodyAtall-dev/vendor_qcom_opensource_wlan" revision="0763492520162e8394e7942204c2c610eaedfdb9" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/proprietary/camera-devicetree" name="nobodyAtall-dev/vendor_qcom_proprietary_camera-devicetree" revision="716a246524fc9d2b97d7109fde274a5747926549" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/proprietary/display-devicetree" name="nobodyAtall-dev/vendor_qcom_proprietary_display-devicetree" revision="6b91635730a476d4aa31dd680caa2d8c7999ae21" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/opensource/mm-drivers" name="nobodyAtall-dev/vendor_qcom_opensource_mm-drivers" revision="16b1025e7aeb5fb63cb94f080df57246744ccaba" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/opensource/mmrm-driver" name="nobodyAtall-dev/vendor_qcom_opensource_mmrm-driver" revision="183b5fd124306d46063784b87586fc4296c07687" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="vendor/qcom/opensource/securemsm-kernel" name="nobodyAtall-dev/vendor_qcom_opensource_securemsm-kernel" revision="2e5a48a80f5aed5d21ec907848d8bd2dfafc73a0" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+  <project path="extra-modules" name="nobodyAtall-dev/android_kernel_xiaomi_mist-modules" revision="5829fdfbae26f5e1052853423c43d55b06d94ce2" upstream="refs/heads/lineage-23.2" clone-depth="1" />
+</manifest>
