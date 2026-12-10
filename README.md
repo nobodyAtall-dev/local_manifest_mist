@@ -107,7 +107,7 @@ Follow the [HyperOS 3 installation guide][install]. For your own build, use the 
 | [Mist prebuilt kernel][prebuilt] | `kernel/xiaomi/mist-prebuilt` |
 | [Patched Qualcomm audio kernel source][audio] | `vendor/qcom/opensource/audio-kernel` |
 
-The audio dependency is based on Xiaomi’s [MiCode `mist-w-oss` branch][audio-upstream]. The [Mist kernel source][kernel] is available separately. The ROM build uses the prebuilt kernel from the manifest.
+The audio dependency is based on Xiaomi’s [MiCode `mist-w-oss` branch][audio-upstream]. The [Mist kernel source][kernel] is available separately. The default ROM build uses the prebuilt kernel. Follow the [Mist source-kernel guide](kernel/README.md) to build the kernel Image and supported vendor modules from source.
 
 [prereqs]: https://wiki.lineageos.org/devices/bluejay/build/
 [install]: https://github.com/nobodyAtall-dev/LineageOS_Releases/blob/main/Instructions/lineage-23.2%20Installation.md
